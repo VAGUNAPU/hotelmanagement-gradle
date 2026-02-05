@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Room Directory</title>
+	    <link rel="icon" href="https://notion-emojis.s3-us-west-2.amazonaws.com/prod/svg-twitter/1f3e8.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link href="/style/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+	<div th:replace="~{component :: navbar}"></div>
+	<div class="container">
+
+		<div class="d-flex flex-column align-items-center my-3">
+			<h3>Room Directory</h3>
+			<div class="d-flex justify-content-center">
+				<a th:href="@{/room/add}" class="btn btn-primary btn-sm me-3 mb-3"
+					style="font-weight: bold; font-size: medium">
+					Add Room
+				</a>
+				<a th:href="@{/roomtype/list}" class="btn btn-primary btn-sm me-2 mb-3"
+					style="font-weight: bold; font-size: medium">
+					Show RoomTypes
+				</a>
+				<a th:href="@{/room/search-by-amenity}" class="btn btn-primary btn-sm mb-3"
+					style="font-weight: bold; font-size: medium">
+					Search Rooms By Amenity Name
+				</a>
+			</div>
+		</div>
+		<hr>
+		<table class="table table-bordered table-striped table-center">
+			<thead class="table-dark">
+				<tr>
+					<th class="text-center">Room Id</th>
+					<th class="text-center">Room Number</th>
+					<th class="text-center">Available</th>
+					<th class="text-center">Action</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr th:each="tempRooms : ${rooms}">
+					<td th:text="${tempRooms.getRoomId()}" />
+					<td th:text="${tempRooms.getRoomNumber()}" />
+					<td th:text="${tempRooms.isAvailable == 1 ? 'Yes' : 'No'}" />
+					<td>
+						<div class="action-buttons d-flex justify-content-center gap-2">
+							<a th:href="@{/room/detail(room_id=${tempRooms.roomId})}" class="btn btn-info btn-sm">
+								View
+							</a>
+							<a th:href="@{/room/update(room_id=${tempRooms.roomId})}" class="btn btn-primary btn-sm">
+								Update
+							</a>
+							<a th:href="@{/room/delete(room_id=${tempRooms.roomId})}" class="btn btn-danger btn-sm"
+								onclick="if (!(confirm('Are you sure you want to delete this room?'))) return false">
+								Delete
+							</a>
+						</div>
+					</td>
+
+					<!--<td>
+                    <div class="action-buttons">
+                        <a th:href="@{/room/detail(room_id=${tempRooms.roomId})}"
+                           class="btn btn-info btn-sm">
+                            View
+                        </a>
+                        <a th:href="@{/room/update(room_id=${tempRooms.roomId})}"
+                           class="btn btn-primary btn-sm">
+                            Update
+                        </a>
+                        <a th:href="@{/room/delete(room_id=${tempRooms.roomId})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="if (!(confirm('Are you sure you want to delete this room?'))) return false">
+                            Delete
+                        </a>
+                    </div>
+                </td>-->
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<footer th:replace="~{component::footer}"></footer>
+</body>
+
+</html>

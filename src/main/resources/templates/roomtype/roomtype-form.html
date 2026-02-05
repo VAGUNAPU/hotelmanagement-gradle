@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RoomType Form</title>
+        <link rel="icon" href="https://notion-emojis.s3-us-west-2.amazonaws.com/prod/svg-twitter/1f3e8.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+ <link href="/style/style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav th:replace="component::navbar"></nav>
+    <div class="container">
+        <div class="d-flex flex-column align-items-center my-3">
+            <h3>RoomType Form</h3>
+        </div>
+        <hr>
+        <form action="#" th:action="@{/roomtype/save}"
+              th:object="${roomtype}"
+              method="POST">
+            <input type="hidden" th:field="*{roomTypeId}">
+
+            <div class="mb-3">
+                <label for="typeName" class="form-label">Room Type Name</label>
+                <input type="text" th:field="*{typeName}" class="form-control w-25" id="typeName"
+                       th:classappend="${#fields.hasErrors('typeName')} ? 'is-invalid' : ''"
+                       placeholder="Enter Room Type Name">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('typeName')}" th:errors="*{typeName}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea th:field="*{description}" class="form-control w-25" id="description"
+                          th:classappend="${#fields.hasErrors('description')} ? 'is-invalid' : ''"
+                          placeholder="Enter Description"></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="maxOccupancy" class="form-label">Max Occupancy</label>
+                <input type="number" th:field="*{maxOccupancy}" class="form-control w-25" id="maxOccupancy"
+                       th:classappend="${#fields.hasErrors('maxOccupancy')} ? 'is-invalid' : ''"
+                       placeholder="Enter Max Occupancy">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('maxOccupancy')}" th:errors="*{maxOccupancy}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="pricePerNight" class="form-label">Price Per Night</label>
+                <input type="number" step="0.01" th:field="*{pricePerNight}" class="form-control w-25" id="pricePerNight"
+                       th:classappend="${#fields.hasErrors('pricePerNight')} ? 'is-invalid' : ''"
+                       placeholder="Enter Price Per Night">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('pricePerNight')}" th:errors="*{pricePerNight}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a th:href="@{/roomtype/list}" class="btn btn-secondary">Back to RoomType List</a>
+        </form>
+    </div>
+    <br>
+    <footer th:replace="~{component::footer}"></footer>
+</body>
+</html>

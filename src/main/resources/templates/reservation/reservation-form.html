@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservation Form</title>
+        <link rel="icon" href="https://notion-emojis.s3-us-west-2.amazonaws.com/prod/svg-twitter/1f3e8.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="/style/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav th:replace="component::navbar"></nav>
+    <div class="container">
+        <div class="d-flex flex-column align-items-center my-3">
+            <h3>Reservation Form</h3>
+        </div>
+        <hr>
+        <p class="h4 mb-4">Save Reservation</p>
+        <form action="#" th:action="@{/reservation/save}"
+              th:object="${reservation}"
+              method="POST">
+            <input type="hidden" th:field="*{reservationId}">
+            <input type="hidden" th:field="*{payment.paymentId}" />
+            <input type="hidden" th:field="*{review.reviewId}" />
+
+            <div class="mb-3">
+                <label for="guestName" class="form-label">Guest Name</label>
+                <input type="text" th:field="*{guestName}" class="form-control w-25" id="guestName"
+                       th:classappend="${#fields.hasErrors('guestName')} ? 'is-invalid' : ''"
+                       placeholder="Enter Guest Name">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('guestName')}" th:errors="*{guestName}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="guestEmail" class="form-label">Guest Email</label>
+                <input type="text" th:field="*{guestEmail}" class="form-control w-25" id="guestEmail"
+                       th:classappend="${#fields.hasErrors('guestEmail')} ? 'is-invalid' : ''"
+                       placeholder="Enter Guest Email">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('guestEmail')}" th:errors="*{guestEmail}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="guestPhone" class="form-label">Guest Phone</label>
+                <input type="text" th:field="*{guestPhone}" class="form-control w-25" id="guestPhone"
+                       th:classappend="${#fields.hasErrors('guestPhone')} ? 'is-invalid' : ''"
+                       placeholder="Enter Guest Name">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('guestPhone')}" th:errors="*{guestPhone}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="checkInDate" class="form-label">Check-In Date</label>
+                <input type="date" th:field="*{checkInDate}" class="form-control w-25" id="checkInDate"
+                       th:classappend="${#fields.hasErrors('checkInDate')} ? 'is-invalid' : ''">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('checkInDate')}" th:errors="*{checkInDate}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="checkOutDate" class="form-label">Check-Out Date</label>
+                <input th:type="date" th:field="*{checkOutDate}"
+                   class="form-control mb-4 w-25" id="checkOutDate">
+            </div>
+
+            <br>
+            <div class="mb-3">
+                <label>Select Room</label>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-center">
+                        <thead class="table-light">
+                            <tr class="text-center">
+                                <th>Select</th>
+                                <th>Room Number</th>
+                                <th>Hotel Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="room : ${rooms}">
+                                <td>
+                                    <input type="radio" th:field="*{room.roomId}" th:value="${room.getRoomId()}">
+                                </td>
+                                <td th:text="${room.getRoomNumber()}"></td>
+                                <td>
+                                    <span th:each="hotelName : ${hotelNames[room.getRoomId()]}">
+                                        <span th:text="${hotelName}"></span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                </table>
+                </div>
+                <div class="text-danger" th:if="${#fields.hasErrors('room')}" th:errors="*{room}"></div>
+            </div>
+
+            <br>
+            <h4>Payment Information</h4>
+            <div class="mb-3">
+                <label for="payment.amount" class="form-label">Amount</label>
+                <input type="text" th:field="*{payment.amount}" class="form-control w-25" id="payment.amount"
+                       th:classappend="${#fields.hasErrors('payment.amount')} ? 'is-invalid' : ''"
+                       placeholder="Enter Payment amount">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('payment.amount')}" th:errors="*{payment.amount}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="payment.date" class="form-label">Payment Date</label>
+                <input th:type="date" th:field="*{payment.paymentDate}" class="form-control mb-4 w-25" id="payment.date">
+            </div>
+
+            <div class="mb-3">
+                <label for="payment.status" class="form-label">Payment Status</label>
+                <input th:type="text" th:field="*{payment.paymentStatus}" class="form-control mb-4 w-25" id="payment.status">
+            </div>
+            <br>
+            <h4>Review</h4>
+            <div class="mb-3">
+                <label for="review.rating" class="form-label">Rating</label>
+                <input th:type="number" th:field="*{review.rating}" class="form-control mb-4 w-25" id="review.rating"
+                       placeholder="Rating"/>
+            </div>
+            <div class="mb-3">
+                <label for="review.comment" class="form-label">Comment</label>
+                <textarea th:type="number" th:field="*{review.comment}" class="form-control mb-4 w-25" id="review.comment"
+                      placeholder="Comment"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="review.reviewDate" class="form-label">Review Date</label>
+                <input th:type="date" th:field="*{review.reviewDate}" class="form-control mb-4 w-25" id="review.reviewDate"
+                   placeholder="Review Date">
+            </div>
+            <br>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a th:href="@{/reservation/list}" class="btn btn-secondary">Back to Reservation List</a>
+        </form>
+
+    </div>
+    <br>
+    <footer th:replace="~{component::footer}"></footer>
+</body>
+</html>

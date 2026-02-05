@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org" data-bs-theme="light">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Reservation Directory</title>
+	    <link rel="icon" href="https://notion-emojis.s3-us-west-2.amazonaws.com/prod/svg-twitter/1f3e8.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link href="/style/style.css" rel="stylesheet">
+	
+</head>
+
+<body>
+	<nav th:replace="component:: navbar"></nav>
+	<div class="container">
+		<div class="d-flex flex-column align-items-center my-3">
+			<h3>Reservation Directory</h3>
+
+			<div class="d-flex justify-content-center">
+				<a th:href="@{/reservation/add}" class="btn btn-primary btn-sm me-2 mb-3"
+					style="font-weight: bold; font-size: medium">
+					Add Reservation
+				</a>
+				<a th:href="@{/payment/list}" class="btn btn-primary btn-sm me-2 mb-3"
+					style="font-weight: bold; font-size: medium">
+					Show Payments
+				</a>
+				<a th:href="@{/review/showallreviews}" class="btn btn-primary btn-sm me-2 mb-3"
+					style="font-weight: bold; font-size: medium">
+					Show Reviews
+				</a>
+				<a th:href="@{/reservation/search-by-room}" class="btn btn-primary btn-sm mb-3"
+					style="font-weight: bold; font-size: medium">
+					Search Reservations By Room Number
+				</a>
+			</div>
+		</div>
+		<hr>
+		<table class="table table-bordered table-striped table-center">
+			<thead class="table-dark">
+				<tr class="text-center">
+					<th>Reservation Id</th>
+					<th>Name</th>
+					<th>Email</th>
+					<th>Phone</th>
+					<th>Check-in date</th>
+					<th>Check-out date</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr th:each="tempReservation : ${reservations}">
+					<td th:text="${tempReservation.getReservationId()}" />
+					<td th:text="${tempReservation.getGuestName()}" />
+					<td th:text="${tempReservation.getGuestEmail()}" />
+					<td th:text="${tempReservation.getGuestPhone()}" />
+					<td th:text="${#dates.format(tempReservation.getCheckInDate(), 'dd-MM-yyyy')}" />
+					<td th:text="${#dates.format(tempReservation.getCheckOutDate(), 'dd-MM-yyyy')}" />
+					<td class="action-buttons">
+						<a th:href="@{/reservation/detail(reservation_id=${tempReservation.reservationId})}"
+							class="btn btn-info btn-sm">
+							View
+						</a>
+						<a th:href="@{/reservation/update(reservation_id=${tempReservation.reservationId})}"
+							class="btn btn-primary btn-sm">
+							Update
+						</a>
+						<a th:href="@{/reservation/delete(reservation_id=${tempReservation.reservationId})}"
+							class="btn btn-danger btn-sm"
+							onclick="if (!(confirm('Are you sure you want to delete this reservation?'))) return false">
+							Delete
+						</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<footer th:replace="~{component::footer}"></footer>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Amenity Directory</title>
+        <link rel="icon" href="https://notion-emojis.s3-us-west-2.amazonaws.com/prod/svg-twitter/1f3e8.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="/style/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav th:replace="component::navbar"></nav>
+    <div class="container">
+        <div class="d-flex flex-column align-items-center my-3">
+            <h3>Amenity Directory</h3>
+            <a th:href="@{/amenity/add}"
+               class="btn btn-primary btn-sm me-2 mb-3" style="font-weight: bold; font-size: medium">
+                Add Amenity
+            </a>
+        </div>
+        <hr>
+        <table class="table table-bordered table-striped table-center">
+            <thead class="table-dark">
+                <tr class="text-center">
+                    <th>Amenity Id</th>
+                    <th>Amenity Name</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="tempAmenities : ${amenities}">
+                    <td th:text="${tempAmenities.getAmenityId()}"/>
+                    <td th:text="${tempAmenities.getName()}"/>
+                    <td th:text="${tempAmenities.getDescription()}"/>
+                    <td class="action-buttons">
+                        <a th:href="@{/amenity/detail(amenity_id=${tempAmenities.amenityId})}"
+                           class="btn btn-info btn-sm">
+                            View
+                        </a>
+                        <a th:href="@{/amenity/update(amenity_id=${tempAmenities.amenityId})}"
+                           class="btn btn-primary btn-sm">
+                            Update
+                        </a>
+                        <a th:href="@{/amenity/delete(amenity_id=${tempAmenities.amenityId})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="if (!(confirm('Are you sure you want to delete this amenity?'))) return false">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <footer th:replace="~{component::footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Form</title>
+        <link rel="icon" href="https://notion-emojis.s3-us-west-2.amazonaws.com/prod/svg-twitter/1f3e8.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="/style/style.css" rel="stylesheet">
+    
+</head>
+<body>
+    <nav th:replace="component::navbar"></nav>
+    <div class="container">
+        <div class="d-flex flex-column align-items-center my-3">
+            <h3>Room Form</h3>
+        </div>
+        <hr>
+        <form action="#" th:action="@{/room/save}"
+              th:object="${room}"
+              method="POST">
+            <input type="hidden" th:field="*{roomId}">
+
+            <div class="mb-3">
+                <label for="roomNumber" class="form-label">Room Number</label>
+                <input type="text" th:field="*{roomNumber}" class="form-control w-25" id="roomNumber"
+                       th:classappend="${#fields.hasErrors('roomNumber')} ? 'is-invalid' : ''"
+                       placeholder="Enter Room Number">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('roomNumber')}" th:errors="*{roomNumber}"></div>
+            </div>
+
+            <div>
+                <label>Is Room Available?: </label>
+                <input type="radio" th:field="*{isAvailable}" value="1"/> Yes
+                <input type="radio" th:field="*{isAvailable}" value="0"/> No
+            </div>
+            <br>
+            <div class="mb-3">
+                <label>Select Room Type</label>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-center">
+                        <thead>
+                            <tr class="text-center">
+                                <th>Select</th>
+                                <th>Room Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="roomType : ${roomTypes}">
+                                <td>
+                                    <input type="radio" th:field="*{roomType.roomTypeId}" th:value="${roomType.getRoomTypeId()}">
+                                </td>
+                                <td th:text="${roomType.getTypeName()}"></td>
+                                <td th:text="${roomType.getDescription()}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-danger" th:if="${#fields.hasErrors('roomType')}" th:errors="*{roomType}"></div>
+            </div>
+            <div class="mb-3">
+                <label>Select Amenities</label>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped table-center">
+                        <thead>
+                        <tr class="text-center">
+                                <th>Select</th>
+                                <th>Amenity Name</th>
+                                <th>Amenity Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="amenity : ${amenities}">
+                            <td>
+                                <input type="checkbox" th:field="*{amenities}" th:value="${amenity.getAmenityId()}">
+                            </td>
+                            <td th:text="${amenity.getName()}"></td>
+                            <td th:text="${amenity.getDescription()}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-danger" th:if="${#fields.hasErrors('amenities')}" th:errors="*{amenities}"></div>
+            </div>
+            <br>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a th:href="@{/room/list}" class="btn btn-secondary">Back to Room List</a>
+        </form>
+        <br>
+    </div>
+    <footer th:replace="~{component::footer}"></footer>
+</body>
+</html>

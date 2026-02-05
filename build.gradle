@@ -1,0 +1,56 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.2'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'hotelmanagement'
+version = '0.0.1-SNAPSHOT'
+description = 'HotelManagementSystem'
+
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+configurations {
+	developmentOnly
+	runtimeClasspath {
+		extendsFrom developmentOnly
+	}
+}
+
+dependencies {
+
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.1.0'
+	// Database drivers (pick the one you use at runtime)
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	runtimeOnly 'org.postgresql:postgresql:42.7.3'
+	// Devtools (development only, like Maven's runtime optional)
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+
+// CRUCIAL → This pulls in AutoConfigureMockMvc and MockBean
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+
+}
+tasks.test {
+	useJUnitPlatform()
+}
+
+tasks.named('bootJar') {
+}
+
